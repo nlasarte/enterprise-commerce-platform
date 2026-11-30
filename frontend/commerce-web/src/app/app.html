@@ -1,0 +1,11 @@
+<button class="skip-link" type="button" (click)="skipToContent()">Skip to content</button>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" routerLink="/catalog">Enterprise Commerce</a>
+    <nav aria-label="Main navigation">
+      <a routerLink="/catalog" routerLinkActive="active" ariaCurrentWhenActive="page">Catalog</a>
+      <a routerLink="/admin" routerLinkActive="active" ariaCurrentWhenActive="page">Admin</a>
+    </nav>
+  </div>
+</header>
+<router-outlet />

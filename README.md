@@ -308,6 +308,12 @@ transaction design.
 
 Integration with Order Service through REST and Kafka is planned.
 
+## Angular frontend
+
+The [Commerce Web setup guide](frontend/commerce-web/README.md) covers local
+development with the Inventory Service, the Angular dev proxy, and frontend
+verification. The storefront starts at `/catalog` and the admin shell at `/admin`.
+
 ## Roadmap
 
 1. Customer Service

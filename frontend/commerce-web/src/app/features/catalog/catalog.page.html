@@ -1,0 +1,35 @@
+<h1>Product catalog</h1>
+
+@let catalog = state();
+@switch (catalog.status) {
+  @case ('loading') {
+    <p role="status">Loading products&hellip;</p>
+  }
+  @case ('error') {
+    <p role="alert">The catalog is temporarily unavailable.</p>
+    <button matButton="filled" type="button" (click)="retry()">Try again</button>
+  }
+  @case ('loaded') {
+    @if (catalog.products.length === 0) {
+      <p role="status">No products are available yet.</p>
+    } @else {
+      <ul class="catalog-grid" aria-label="Products">
+        @for (product of catalog.products; track product.id) {
+          <li>
+            <mat-card appearance="outlined">
+              <mat-card-header>
+                <h2 mat-card-title>{{ product.name }}</h2>
+                <mat-card-subtitle>{{ product.sku }}</mat-card-subtitle>
+              </mat-card-header>
+              @if (product.description) {
+                <mat-card-content
+                  ><p>{{ product.description }}</p></mat-card-content
+                >
+              }
+            </mat-card>
+          </li>
+        }
+      </ul>
+    }
+  }
+}
