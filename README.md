@@ -240,11 +240,21 @@ Maven Surefire runs `*Test` classes and Failsafe runs `*IT` classes. The
 `clean test` baseline is 128 tests, including 35 application-service tests
 and 47 MVC tests. `clean verify` adds 70 integration tests for 198 total.
 
-The `verify` phase fails if tests fail or if combined JaCoCo coverage is below
-90% of lines or 70% of branches. The HTML report is at
-`target/site/jacoco/index.html`, with machine-readable coverage in the same
-directory. Test reports are in `target/surefire-reports` and
-`target/failsafe-reports`.
+The `verify` phase checks test results, coverage artifacts, and merged
+JaCoCo thresholds.
+
+| Scope | Line minimum | Branch minimum |
+| --- | ---: | ---: |
+| Entire service | 85% | 75% |
+| Domain | 95% | 90% |
+| Application | 90% | 80% |
+| Idempotency | 90% | 85% |
+
+HTML, XML, and CSV coverage reports are under `target/site/jacoco-unit`,
+`target/site/jacoco-integration`, and `target/site/jacoco-merged`.
+Test reports are in `target/surefire-reports` and `target/failsafe-reports`.
+Use `.\mvnw.cmd clean verify "-Dcoverage.check.skip=true"` to collect a
+diagnostic baseline with coverage enforcement disabled.
 
 #### Full HTTP integration testing
 
@@ -265,7 +275,7 @@ Run the HTTP suite from `services/inventory-service` with Docker running.
 Testcontainers provides PostgreSQL.
 
 ```powershell
-.\mvnw.cmd "-Dit.test=ReservationHttpIT" "-Djacoco.skip=true" verify
+.\mvnw.cmd "-Dit.test=ReservationHttpIT" "-Dcoverage.check.skip=true" verify
 ```
 
 Use `.\mvnw.cmd clean verify` to run the complete suite and enforce the
@@ -287,8 +297,8 @@ release. Direct SQL checks committed records and stock consistency.
 Run either suite from `services/inventory-service` with Docker running.
 
 ```powershell
-.\mvnw.cmd "-Dit.test=DatabaseConstraintsIT" "-Djacoco.skip=true" verify
-.\mvnw.cmd "-Dit.test=ReservationTransactionIT" "-Djacoco.skip=true" verify
+.\mvnw.cmd "-Dit.test=DatabaseConstraintsIT" "-Dcoverage.check.skip=true" verify
+.\mvnw.cmd "-Dit.test=ReservationTransactionIT" "-Dcoverage.check.skip=true" verify
 ```
 
 Testcontainers provides PostgreSQL. Run `.\mvnw.cmd clean verify` for the
