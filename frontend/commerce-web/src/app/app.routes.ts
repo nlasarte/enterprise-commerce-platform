@@ -3,20 +3,22 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: 'admin',
-    title: 'Administration | Enterprise Commerce',
+    data: { breadcrumb: 'Administration' },
     loadComponent: () => import('./layouts/admin-layout').then((layout) => layout.AdminLayout),
+    loadChildren: () =>
+      import('./features/admin/admin.routes').then((feature) => feature.adminRoutes),
   },
   {
     path: '',
+    data: { breadcrumb: 'Storefront' },
     loadComponent: () =>
       import('./layouts/storefront-layout').then((layout) => layout.StorefrontLayout),
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'catalog' },
       {
         path: 'catalog',
-        title: 'Product catalog | Enterprise Commerce',
-        loadComponent: () =>
-          import('./features/catalog/catalog.page').then((page) => page.CatalogPage),
+        loadChildren: () =>
+          import('./features/catalog/catalog.routes').then((feature) => feature.catalogRoutes),
       },
     ],
   },

@@ -1,0 +1,156 @@
+.intro {
+  margin-block: var(--space-8);
+}
+
+.intro p {
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr);
+  gap: var(--space-5);
+}
+
+.catalog-card,
+.store-card {
+  position: relative;
+  display: grid;
+  min-height: 19rem;
+  align-content: start;
+  justify-items: start;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.catalog-card {
+  grid-template-columns: minmax(0, 1fr) 28%;
+  align-items: center;
+  align-content: center;
+  gap: var(--space-4);
+  color: white;
+  background: linear-gradient(125deg, var(--color-plum), #553060);
+}
+
+.catalog-copy {
+  position: relative;
+  z-index: 1;
+}
+
+h2 {
+  margin-top: var(--space-4);
+  font: 400 clamp(1.75rem, 3vw, 2.375rem) / 1.12 var(--font-heading);
+  letter-spacing: -0.025em;
+}
+
+.catalog-card p,
+.store-card p {
+  max-width: 32ch;
+  margin-block: var(--space-2) var(--space-5);
+}
+
+.catalog-card p {
+  color: #f1e4f4;
+}
+
+.mark {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: var(--radius-control);
+  background: var(--color-accent-strong);
+  color: white;
+}
+
+.catalog-card .mark {
+  background: #ffffff25;
+}
+
+.catalog-card .action-link {
+  background: #f6eaf7;
+  color: var(--color-plum);
+
+  &:hover {
+    background: white;
+  }
+
+  &:focus-visible {
+    outline-color: white;
+  }
+}
+
+.store-card {
+  background: var(--color-accent-soft);
+
+  p {
+    color: var(--color-muted);
+  }
+}
+
+.store-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.decoration {
+  position: relative;
+  min-height: 10.5rem;
+  pointer-events: none;
+}
+
+.tile {
+  position: absolute;
+  display: grid;
+  width: clamp(6rem, 9vw, 9rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #fff5;
+  border-radius: 1.75rem;
+  color: #f7eafb;
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+}
+
+.tile-back {
+  inset: 0 auto auto -18%;
+  transform: rotate(-15deg);
+  background: #6b4277;
+}
+
+.tile-front {
+  inset: auto 0 0 auto;
+  transform: rotate(13deg);
+  background: #a571a7;
+  box-shadow: 0 1rem 2.5rem #24112966;
+}
+
+@media (max-width: 66rem) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .store-card {
+    min-height: auto;
+  }
+
+  .decoration {
+    max-width: 9rem;
+  }
+}
+
+@media (max-width: 32rem) {
+  .catalog-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .decoration {
+    display: none;
+  }
+}

@@ -1,0 +1,28 @@
+<header class="intro">
+  <h1>Administration</h1>
+  <p>Review your product catalog and access the storefront.</p>
+</header>
+
+<div class="workspace-grid">
+  <section class="catalog-card" aria-labelledby="admin-catalog">
+    <div class="catalog-copy">
+      <span class="mark"><app-icon name="box" /></span>
+      <h2 id="admin-catalog">Product catalog</h2>
+      <p>Browse product names, SKUs, and descriptions from the Inventory Service.</p>
+      <a class="action-link" routerLink="/admin/products"
+        >View products <app-icon name="arrow"
+      /></a>
+    </div>
+    <div class="decoration" aria-hidden="true">
+      <div class="tile tile-back"><app-icon name="layers" /></div>
+      <div class="tile tile-front"><app-icon name="box" /></div>
+    </div>
+  </section>
+
+  <section class="store-card" aria-labelledby="admin-store">
+    <span class="mark"><app-icon name="store" /></span>
+    <h2 id="admin-store">Storefront</h2>
+    <p>See the catalog as shoppers see it.</p>
+    <a class="store-link" routerLink="/catalog">Open storefront <app-icon name="up-right" /></a>
+  </section>
+</div>

@@ -1,41 +1,26 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
-import { catchError, map, of, startWith, Subject, switchMap } from 'rxjs';
-import { CatalogApi, CatalogProduct } from './catalog-api';
-
-type CatalogState =
-  | { status: 'loading' }
-  | { status: 'loaded'; products: readonly CatalogProduct[] }
-  | { status: 'error' };
+import { ActivatedRoute } from '@angular/router';
+import { Icon } from '../../shared/icon';
+import { LoadingIndicator } from '../../shared/loading-indicator';
+import { StatePanel } from '../../shared/state-panel';
+import { CatalogFacade } from './catalog-facade';
 
 @Component({
   selector: 'app-catalog-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatButtonModule, MatCardModule],
+  imports: [Icon, LoadingIndicator, StatePanel],
+  providers: [CatalogFacade],
   templateUrl: './catalog.page.html',
   styleUrl: './catalog.page.scss',
 })
 export class CatalogPage {
-  private readonly api = inject(CatalogApi);
-  private readonly reload = new Subject<void>();
+  private readonly facade = inject(CatalogFacade);
+  protected readonly state = this.facade.state;
+  protected readonly inAdministration =
+    inject(ActivatedRoute, { optional: true })?.snapshot.data['workspace'] === 'admin';
 
-  protected readonly state = toSignal(
-    this.reload.pipe(
-      startWith(undefined),
-      switchMap(() =>
-        this.api.listProducts().pipe(
-          map((products): CatalogState => ({ status: 'loaded', products })),
-          catchError(() => of<CatalogState>({ status: 'error' })),
-          startWith<CatalogState>({ status: 'loading' }),
-        ),
-      ),
-    ),
-    { requireSync: true },
-  );
-
-  protected retry(): void {
-    this.reload.next();
+  protected retry(heading: HTMLElement): void {
+    heading.focus();
+    this.facade.retry();
   }
 }

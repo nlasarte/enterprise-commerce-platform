@@ -1,35 +1,62 @@
-<h1>Product catalog</h1>
+<header class="intro" [class.banner]="!inAdministration">
+  <div class="intro-copy">
+    <h1>{{ inAdministration ? 'Products' : 'Product catalog' }}</h1>
+    <p>
+      {{
+        inAdministration
+          ? 'Review the products registered in the Inventory Service.'
+          : 'Browse products and view their details.'
+      }}
+    </p>
+  </div>
+  @if (!inAdministration) {
+    <img src="catalog-banner.jpg" width="1200" height="675" alt="" fetchpriority="high" />
+  }
+</header>
 
 @let catalog = state();
-@switch (catalog.status) {
-  @case ('loading') {
-    <p role="status">Loading products&hellip;</p>
-  }
-  @case ('error') {
-    <p role="alert">The catalog is temporarily unavailable.</p>
-    <button matButton="filled" type="button" (click)="retry()">Try again</button>
-  }
-  @case ('loaded') {
-    @if (catalog.products.length === 0) {
-      <p role="status">No products are available yet.</p>
-    } @else {
-      <ul class="catalog-grid" aria-label="Products">
-        @for (product of catalog.products; track product.id) {
-          <li>
-            <mat-card appearance="outlined">
-              <mat-card-header>
-                <h2 mat-card-title>{{ product.name }}</h2>
-                <mat-card-subtitle>{{ product.sku }}</mat-card-subtitle>
-              </mat-card-header>
+<section aria-labelledby="catalog-results">
+  <div class="results-heading">
+    <h2 id="catalog-results" #resultsHeading tabindex="-1">
+      {{ inAdministration ? 'Catalog entries' : 'All products' }}
+    </h2>
+    @if (catalog.status === 'loaded') {
+      <span
+        >{{ catalog.products.length }}
+        {{ catalog.products.length === 1 ? 'product' : 'products' }}</span
+      >
+    }
+  </div>
+  @switch (catalog.status) {
+    @case ('loading') {
+      <app-loading-indicator message="Loading products…" />
+    }
+    @case ('error') {
+      <app-state-panel
+        kind="error"
+        headline="The catalog is temporarily unavailable."
+        [description]="catalog.description"
+        actionLabel="Try again"
+        (action)="retry(resultsHeading)"
+      />
+    }
+    @case ('loaded') {
+      @if (catalog.products.length === 0) {
+        <app-state-panel headline="No products are available yet." />
+      } @else {
+        <ul class="catalog-grid" aria-label="Products">
+          @for (product of catalog.products; track product.id) {
+            <li>
+              <span class="product-icon"><app-icon name="box" /></span>
+              <h3>{{ product.name }}</h3>
+              <p class="sku">SKU {{ product.sku }}</p>
               @if (product.description) {
-                <mat-card-content
-                  ><p>{{ product.description }}</p></mat-card-content
-                >
+                <p class="description">{{ product.description }}</p>
               }
-            </mat-card>
-          </li>
-        }
-      </ul>
+            </li>
+          }
+        </ul>
+      }
     }
   }
-}
+</section>

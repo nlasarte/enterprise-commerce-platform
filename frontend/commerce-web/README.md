@@ -41,6 +41,30 @@ The proxy applies to development only. A deployment must serve `/api/v1`
 through the gateway or a reverse proxy on the application's origin and
 route frontend deep links to `index.html`.
 
+## HTTP communication
+
+Feature API services use the same-origin `/api/v1` path for products,
+inventory, reservations, and customers. The catalog facade owns request
+state and translates an `ApiError` into display text. Forms can read server
+validation messages with `error.fieldErrors.get(field)`.
+
+The HTTP pipeline retries GET and HEAD requests and keyed reservation creation
+after a network failure or HTTP 429, 502, 503, or 504. It makes up to two retries,
+with 250 ms and 500 ms waits when the server provides no valid `Retry-After`.
+A server-directed wait above five seconds surfaces the error to the caller.
+
+Create a reservation with `ReservationsApi.createReservation(request, key)`.
+Generate and retain the key before submitting and reuse it with the same request
+values if the outcome is unknown. The response exposes `Location` and
+`Idempotency-Replayed`. On `concurrent-modification`, fetch the resource again
+before offering a new submission. On `idempotency-conflict`, check the original
+operation and its payload.
+
+Each logical HTTP request carries an `X-Correlation-ID` that stays stable across
+automatic retries. Configure the gateway to forward it upstream and preserve any
+echoed response header. `ApiError.correlationId` exposes the server-provided
+identifier when available and falls back to the sent identifier.
+
 ## Checks
 
 Run from this directory.

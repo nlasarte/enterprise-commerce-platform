@@ -1,7 +1,7 @@
-import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { provideApiHttp } from '../../core/http/api-http';
 import { CatalogPage } from './catalog.page';
 
 describe('CatalogPage', () => {
@@ -13,7 +13,7 @@ describe('CatalogPage', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [CatalogPage],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideApiHttp(), provideHttpClientTesting()],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(CatalogPage);
@@ -32,7 +32,7 @@ describe('CatalogPage', () => {
     ]);
     fixture.detectChanges();
 
-    expect(page.querySelector('h2')?.textContent).toBe('Desk lamp');
+    expect(page.querySelector('h3')?.textContent).toBe('Desk lamp');
     expect(page.textContent).toContain('LAMP-001');
     expect(page.textContent).toContain('Adjustable light');
   });
@@ -45,10 +45,15 @@ describe('CatalogPage', () => {
   });
 
   it('lets the user retry a failed request', () => {
-    http.expectOne(endpoint).flush(null, { status: 503, statusText: 'Unavailable' });
+    http.expectOne(endpoint).flush(null, {
+      status: 503,
+      statusText: 'Unavailable',
+      headers: { 'Retry-After': '30' },
+    });
     fixture.detectChanges();
 
     expect(page.querySelector('[role="alert"]')?.textContent).toContain('temporarily unavailable');
+    expect(page.querySelector('[role="alert"]')?.textContent).toContain('Try again in a moment');
     page.querySelector('button')?.click();
     http.expectOne(endpoint).flush([]);
     fixture.detectChanges();

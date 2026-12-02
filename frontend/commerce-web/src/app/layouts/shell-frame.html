@@ -1,0 +1,62 @@
+<div class="shell" [class.admin]="isAdmin()">
+  <header class="header">
+    <div class="header-inner">
+      <a
+        class="brand"
+        [routerLink]="isAdmin() ? '/admin' : '/catalog'"
+        (click)="closeNavigation(menuToggle, $event)"
+      >
+        <span class="brand-mark" aria-hidden="true"><app-icon name="layers" /></span>
+        <span>Enterprise <strong>Commerce</strong></span>
+      </a>
+      <a class="workspace-switch" [routerLink]="isAdmin() ? '/catalog' : '/admin'">
+        <app-icon [name]="isAdmin() ? 'store' : 'overview'" />
+        <span>{{ isAdmin() ? 'Storefront' : 'Administration' }}</span>
+        <app-icon name="up-right" />
+      </a>
+      <button
+        #menuToggle
+        class="menu-toggle"
+        type="button"
+        aria-controls="workspace-navigation"
+        [attr.aria-expanded]="mobileOpen()"
+        [attr.aria-label]="mobileOpen() ? 'Close navigation' : 'Open navigation'"
+        (click)="mobileOpen.set(!mobileOpen())"
+      >
+        <app-icon [name]="mobileOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+  </header>
+  <nav
+    id="workspace-navigation"
+    class="navigation"
+    [class.is-open]="mobileOpen()"
+    [attr.aria-label]="isAdmin() ? 'Administration' : 'Storefront'"
+  >
+    @if (isAdmin()) {
+      <p class="navigation-title">Workspace</p>
+    }
+    @for (link of links(); track link.path) {
+      <a
+        [routerLink]="link.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="exactPath"
+        ariaCurrentWhenActive="page"
+        (click)="closeNavigation(menuToggle, $event)"
+      >
+        <app-icon [name]="link.icon" />
+        {{ link.label }}
+      </a>
+    }
+    <a class="mobile-switch" [routerLink]="isAdmin() ? '/catalog' : '/admin'">
+      <app-icon [name]="isAdmin() ? 'store' : 'overview'" />
+      {{ isAdmin() ? 'Storefront' : 'Administration' }}
+    </a>
+  </nav>
+  <main class="main" id="content" tabindex="-1">
+    <div class="page">
+      <app-breadcrumbs />
+      <ng-content />
+    </div>
+  </main>
+</div>

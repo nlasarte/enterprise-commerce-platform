@@ -1,13 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { ShellFrame } from './shell-frame';
 
 @Component({
   selector: 'app-admin-layout',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <main id="content" class="page" tabindex="-1">
-      <h1>Administration</h1>
-      <p>No administration tools are available yet.</p>
-    </main>
-  `,
+  imports: [RouterOutlet, ShellFrame],
+  template: '<app-shell-frame mode="admin"><router-outlet /></app-shell-frame>',
 })
 export class AdminLayout {}
